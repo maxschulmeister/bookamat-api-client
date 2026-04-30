@@ -4,6 +4,7 @@ import type {
   AssetAttachment,
   AssetAttachmentCreate,
   AssetAttachmentDownloadResponse,
+  AssetAttachmentPatch,
   AssetAttachmentsListParams,
   AssetAttachmentUpdate,
   AssetCreate,
@@ -15,9 +16,9 @@ import { fetchAllPages, sanitizePayload } from "../utils";
 // --- Asset (Anlagen) Endpoints ---
 export async function getAssets(
   this: BookamatClient,
-  params: PaginatedRequestParams = {}
+  params: PaginatedRequestParams = {},
 ): Promise<Asset[]> {
-  const url = new URL(`${this.apiRoot}/assets/`);
+  const url = new URL(`${this.apiRoot}/inventories/`);
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null) {
       if (key !== "page") {
@@ -31,10 +32,10 @@ export async function getAssets(
 
 export async function createAsset(
   this: BookamatClient,
-  payload: AssetCreate
+  payload: AssetCreate,
 ): Promise<Asset> {
   const sanitizedPayload = sanitizePayload(payload);
-  const url = `${this.apiRoot}/assets/`;
+  const url = `${this.apiRoot}/inventories/`;
   return this.request<Asset>(url, {
     method: "POST",
     headers: this.requestHeaders,
@@ -44,9 +45,9 @@ export async function createAsset(
 
 export async function getAssetDetails(
   this: BookamatClient,
-  id: number
+  id: number,
 ): Promise<Asset> {
-  const url = `${this.apiRoot}/assets/${id}/`;
+  const url = `${this.apiRoot}/inventory/${id}/`;
   return this.request<Asset>(url, {
     method: "GET",
     headers: this.requestHeaders,
@@ -56,10 +57,10 @@ export async function getAssetDetails(
 export async function updateAsset(
   this: BookamatClient,
   id: number,
-  payload: AssetUpdate
+  payload: AssetUpdate,
 ): Promise<Asset> {
   const sanitizedPayload = sanitizePayload(payload);
-  const url = `${this.apiRoot}/assets/${id}/`;
+  const url = `${this.apiRoot}/inventory/${id}/`;
   return this.request<Asset>(url, {
     method: "PUT",
     headers: this.requestHeaders,
@@ -70,10 +71,10 @@ export async function updateAsset(
 export async function partiallyUpdateAsset(
   this: BookamatClient,
   id: number,
-  payload: Partial<AssetUpdate>
+  payload: Partial<AssetUpdate>,
 ): Promise<Asset> {
   const sanitizedPayload = sanitizePayload(payload);
-  const url = `${this.apiRoot}/assets/${id}/`;
+  const url = `${this.apiRoot}/inventory/${id}/`;
   return this.request<Asset>(url, {
     method: "PATCH",
     headers: this.requestHeaders,
@@ -83,9 +84,9 @@ export async function partiallyUpdateAsset(
 
 export async function deleteAsset(
   this: BookamatClient,
-  id: number
+  id: number,
 ): Promise<void> {
-  const url = `${this.apiRoot}/assets/${id}/`;
+  const url = `${this.apiRoot}/inventory/${id}/`;
   await this.request<void>(url, {
     method: "DELETE",
     headers: this.requestHeaders,
@@ -95,9 +96,9 @@ export async function deleteAsset(
 // --- Attachments to Assets Endpoints ---
 export async function listAssetAttachments(
   this: BookamatClient,
-  params: AssetAttachmentsListParams
+  params: AssetAttachmentsListParams,
 ): Promise<AssetAttachment[]> {
-  const url = new URL(`${this.apiRoot}/assets/attachments/`);
+  const url = new URL(`${this.apiRoot}/inventories/attachments/`);
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null) {
       if (key !== "page") {
@@ -111,10 +112,10 @@ export async function listAssetAttachments(
 
 export async function addAssetAttachment(
   this: BookamatClient,
-  payload: AssetAttachmentCreate
+  payload: AssetAttachmentCreate,
 ): Promise<AssetAttachment> {
   const sanitizedPayload = sanitizePayload(payload);
-  const url = `${this.apiRoot}/assets/attachments/`;
+  const url = `${this.apiRoot}/inventories/attachments/`;
   return this.request<AssetAttachment>(url, {
     method: "POST",
     headers: this.requestHeaders,
@@ -124,9 +125,9 @@ export async function addAssetAttachment(
 
 export async function getAssetAttachmentDetails(
   this: BookamatClient,
-  attachmentId: number
+  attachmentId: number,
 ): Promise<AssetAttachment> {
-  const url = `${this.apiRoot}/assets/attachments/${attachmentId}/`;
+  const url = `${this.apiRoot}/inventories/attachments/${attachmentId}/`;
   return this.request<AssetAttachment>(url, {
     method: "GET",
     headers: this.requestHeaders,
@@ -136,10 +137,10 @@ export async function getAssetAttachmentDetails(
 export async function updateAssetAttachment(
   this: BookamatClient,
   attachmentId: number,
-  payload: AssetAttachmentUpdate
+  payload: AssetAttachmentUpdate,
 ): Promise<AssetAttachment> {
   const sanitizedPayload = sanitizePayload(payload);
-  const url = `${this.apiRoot}/assets/attachments/${attachmentId}/`;
+  const url = `${this.apiRoot}/inventories/attachments/${attachmentId}/`;
   return this.request<AssetAttachment>(url, {
     method: "PUT",
     headers: this.requestHeaders,
@@ -150,10 +151,10 @@ export async function updateAssetAttachment(
 export async function partiallyUpdateAssetAttachment(
   this: BookamatClient,
   attachmentId: number,
-  payload: Partial<AssetAttachmentUpdate>
+  payload: AssetAttachmentPatch,
 ): Promise<AssetAttachment> {
   const sanitizedPayload = sanitizePayload(payload);
-  const url = `${this.apiRoot}/assets/attachments/${attachmentId}/`;
+  const url = `${this.apiRoot}/inventories/attachments/${attachmentId}/`;
   return this.request<AssetAttachment>(url, {
     method: "PATCH",
     headers: this.requestHeaders,
@@ -163,9 +164,9 @@ export async function partiallyUpdateAssetAttachment(
 
 export async function deleteAssetAttachment(
   this: BookamatClient,
-  attachmentId: number
+  attachmentId: number,
 ): Promise<void> {
-  const url = `${this.apiRoot}/assets/attachments/${attachmentId}/`;
+  const url = `${this.apiRoot}/inventories/attachments/${attachmentId}/`;
   await this.request<void>(url, {
     method: "DELETE",
     headers: this.requestHeaders,
@@ -174,16 +175,16 @@ export async function deleteAssetAttachment(
 
 export async function downloadAssetAttachment(
   this: BookamatClient,
-  attachmentId: number
+  attachmentId: number,
 ): Promise<AssetAttachmentDownloadResponse> {
-  const url = `${this.apiRoot}/assets/attachments/${attachmentId}/download/`;
+  const url = `${this.apiRoot}/inventories/attachments/${attachmentId}/download/`;
   const data = await this.request<AssetAttachmentDownloadResponse>(url, {
     method: "GET",
     headers: this.requestHeaders,
   });
   if (!data.file || typeof data.file !== "string") {
     throw new Error(
-      `Asset attachment download for ID ${attachmentId} missing base64 'file' string in response.`
+      `Asset attachment download for ID ${attachmentId} missing base64 'file' string in response.`,
     );
   }
   return data;

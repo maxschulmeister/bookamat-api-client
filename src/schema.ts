@@ -320,7 +320,7 @@ export const BookingAttachmentsListParamsSchema =
  * We will define a helper function to create paginated schemas.
  */
 export const createPaginatedResponseSchema = <T extends z.ZodTypeAny>(
-  itemSchema: T
+  itemSchema: T,
 ) =>
   z.object({
     count: z.int().nonnegative(),
@@ -349,7 +349,7 @@ export const CostAccountSchema = z.object({
     z.object({
       id: z.int(),
       name: z.string(),
-    })
+    }),
   ),
   counter_booked_bookings: z.int(),
   counter_open_bookings: z.int(),
@@ -554,60 +554,117 @@ export const ConfigurationSchema = z
   })
   .passthrough();
 
+export const DeductibilityTypeSchema = z
+  .object({
+    id: z.int(),
+    name: z.string(),
+  })
+  .passthrough();
+
+export const CostAccountRefSchema = z
+  .object({
+    id: z.int(),
+    name: z.string(),
+  })
+  .passthrough();
+
+export const AssetAttachmentRefSchema = z
+  .object({
+    id: z.int(),
+    name: z.string(),
+    size: z.int().nonnegative().optional(),
+  })
+  .passthrough();
+
+export const AssetAmountSchema = z
+  .object({
+    year: z.int(),
+    depreciation_percent: DecimalStringSchema,
+    depreciation_amount: DecimalStringSchema,
+    cumulated_depreciation: DecimalStringSchema,
+    residual_value: DecimalStringSchema,
+  })
+  .passthrough();
+
 export const AssetSchema = z
   .object({
     id: z.int(),
-    name: NameSchema,
+    title: TitleSchema,
     description: z.string().optional(),
-    acquisition_date: z.iso.date().optional(),
-    commissioning_date: z.iso.date().optional(),
-    decommissioning_date: z.iso.date().nullable().optional(),
-    initial_value: DecimalStringSchema.optional(),
-    current_value: DecimalStringSchema.optional(),
+    seller: z.string().optional(),
+    date_purchase: z.iso.date(),
+    date_commissioning: z.iso.date().optional(),
+    date_disposal: z.iso.date().nullable().optional(),
+    amount_after_tax: DecimalStringSchema,
+    deductibility_percent: DecimalStringSchema.optional(),
+    deductibility_amount: DecimalStringSchema.optional(),
+    deductibility_years: z.int().positive(),
+    deductibility_type: DeductibilityTypeSchema,
+    costaccount: CostAccountRefSchema,
+    amounts: z.array(AssetAmountSchema).optional(),
+    attachments: z.array(AssetAttachmentRefSchema).optional(),
   })
   .passthrough();
 
 export const AssetCreateSchema = z
   .object({
-    name: NameSchema.min(1),
+    title: TitleSchema.min(1),
     description: z.string().optional(),
-    acquisition_date: z.iso.date(),
-    commissioning_date: z.iso.date().optional(),
-    initial_value: DecimalStringSchema,
+    seller: z.string().optional(),
+    date_purchase: z.iso.date(),
+    date_commissioning: z.iso.date().optional(),
+    date_disposal: z.iso.date().nullable().optional(),
+    amount_after_tax: DecimalStringSchema,
+    deductibility_percent: DecimalStringSchema.optional(),
+    deductibility_years: z.int().positive(),
+    deductibility_type: z.int().positive(),
+    costaccount: z.int().positive(),
   })
   .passthrough();
 
 export const AssetUpdateSchema = z
   .object({
-    name: NameSchema.optional(),
+    title: TitleSchema.optional(),
     description: z.string().optional(),
-    acquisition_date: z.iso.date().optional(),
-    commissioning_date: z.iso.date().optional(),
-    decommissioning_date: z.iso.date().nullable().optional(),
-    initial_value: DecimalStringSchema.optional(),
+    seller: z.string().optional(),
+    date_purchase: z.iso.date().optional(),
+    date_commissioning: z.iso.date().optional(),
+    date_disposal: z.iso.date().nullable().optional(),
+    amount_after_tax: DecimalStringSchema.optional(),
+    deductibility_percent: DecimalStringSchema.optional(),
+    deductibility_years: z.int().positive().optional(),
+    deductibility_type: z.int().positive().optional(),
+    costaccount: z.int().positive().optional(),
   })
   .passthrough();
 
 export const AssetAttachmentSchema = z.object({
   id: z.int(),
-  asset: z.int(),
+  inventory: z.int(),
   name: z.string(),
   size: z.int().nonnegative(),
 });
 
 export const AssetAttachmentCreateSchema = z.object({
-  asset: z.int(),
+  inventory: z.int(),
   name: z.string().min(1),
   file: z.base64(),
 });
 
 export const AssetAttachmentUpdateSchema = z.object({
-  name: z.string().min(1).optional(),
+  inventory: z.int(),
+  name: z.string().min(1),
+  file: z.base64(),
+});
+
+export const AssetAttachmentPatchSchema = z.object({
+  name: z.string().min(1),
+  file: z.base64(),
 });
 
 export const AssetAttachmentsListParamsSchema =
   PaginatedRequestParamsSchema.extend({
-    asset: z.int().positive(),
+    inventory: z.int().positive(),
   });
 
 export const AssetAttachmentDownloadResponseSchema =

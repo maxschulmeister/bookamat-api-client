@@ -2,8 +2,11 @@ import { z } from "zod";
 import {
   ActivateCostAccountRequestSchema,
   ActivatePurchaseTaxAccountRequestSchema,
+  AssetAmountSchema,
   AssetAttachmentCreateSchema,
   AssetAttachmentDownloadResponseSchema,
+  AssetAttachmentPatchSchema,
+  AssetAttachmentRefSchema,
   AssetAttachmentSchema,
   AssetAttachmentUpdateSchema,
   AssetAttachmentsListParamsSchema,
@@ -30,6 +33,7 @@ import {
   BookingsSchema,
   ClientOptionsSchema,
   ConfigurationSchema,
+  CostAccountRefSchema,
   CostAccountSchema,
   CostCentreSchema,
   CountrySchema,
@@ -37,6 +41,7 @@ import {
   CreateCostCentreRequestSchema,
   CreateForeignBusinessBaseRequestSchema,
   CreateTagRequestSchema,
+  DeductibilityTypeSchema,
   EUCountrySchema,
   ForeignBusinessBaseSchema,
   GlobalTagSchema,
@@ -171,6 +176,14 @@ export type CostCentre = z.infer<typeof CostCentreSchema>;
  */
 export type Asset = z.infer<typeof AssetSchema>;
 
+export type AssetAmount = z.infer<typeof AssetAmountSchema>;
+
+export type DeductibilityType = z.infer<typeof DeductibilityTypeSchema>;
+
+export type CostAccountRef = z.infer<typeof CostAccountRefSchema>;
+
+export type AssetAttachmentRef = z.infer<typeof AssetAttachmentRefSchema>;
+
 /**
  * Payload for creating a new Asset (Anlage).
  */
@@ -192,9 +205,14 @@ export type AssetAttachment = z.infer<typeof AssetAttachmentSchema>;
 export type AssetAttachmentCreate = z.infer<typeof AssetAttachmentCreateSchema>;
 
 /**
- * Payload for updating an AssetAttachment (e.g., renaming).
+ * Payload for replacing an AssetAttachment via PUT.
  */
 export type AssetAttachmentUpdate = z.infer<typeof AssetAttachmentUpdateSchema>;
+
+/**
+ * Payload for patching an AssetAttachment via PATCH.
+ */
+export type AssetAttachmentPatch = z.infer<typeof AssetAttachmentPatchSchema>;
 
 /**
  * Parameters for listing asset attachments, including filtering by asset ID.

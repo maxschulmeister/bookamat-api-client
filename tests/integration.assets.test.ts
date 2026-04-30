@@ -44,22 +44,22 @@ describe("Assets Integration Tests", () => {
         count: result.length,
         assets: result.slice(0, 3).map((asset) => ({
           id: asset.id,
-          name: asset.name,
-          acquisition_date: asset.acquisition_date,
+          title: asset.title,
+          date_purchase: asset.date_purchase,
         })),
       });
 
       if (result.length > 0) {
         const firstAsset = result[0];
         expect(firstAsset).toHaveProperty("id");
-        expect(firstAsset).toHaveProperty("name");
-        expect(firstAsset).toHaveProperty("acquisition_date");
-        expect(firstAsset).toHaveProperty("initial_value");
+        expect(firstAsset).toHaveProperty("title");
+        expect(firstAsset).toHaveProperty("date_purchase");
+        expect(firstAsset).toHaveProperty("amount_after_tax");
 
         expect(typeof firstAsset.id).toBe("number");
-        expect(typeof firstAsset.name).toBe("string");
-        expect(typeof firstAsset.acquisition_date).toBe("string");
-        expect(typeof firstAsset.initial_value).toBe("string");
+        expect(typeof firstAsset.title).toBe("string");
+        expect(typeof firstAsset.date_purchase).toBe("string");
+        expect(typeof firstAsset.amount_after_tax).toBe("string");
       }
     });
   });
@@ -73,15 +73,15 @@ describe("Assets Integration Tests", () => {
         const result = await client.getAssetDetails(assetId);
 
         expect(result).toHaveProperty("id", assetId);
-        expect(result).toHaveProperty("name");
-        expect(result).toHaveProperty("acquisition_date");
-        expect(result).toHaveProperty("initial_value");
+        expect(result).toHaveProperty("title");
+        expect(result).toHaveProperty("date_purchase");
+        expect(result).toHaveProperty("amount_after_tax");
 
         console.log("Asset details fetched successfully:", {
           id: result.id,
-          name: result.name,
-          acquisition_date: result.acquisition_date,
-          initial_value: result.initial_value,
+          title: result.title,
+          date_purchase: result.date_purchase,
+          amount_after_tax: result.amount_after_tax,
         });
       }
     });
@@ -94,7 +94,9 @@ describe("Assets Integration Tests", () => {
 
       if (assets.length > 0) {
         const assetId = assets[0].id;
-        const result = await client.listAssetAttachments({ asset: assetId });
+        const result = await client.listAssetAttachments({
+          inventory: assetId,
+        });
 
         expect(Array.isArray(result)).toBe(true);
         console.log("Asset attachments fetched successfully:", {
@@ -105,8 +107,8 @@ describe("Assets Integration Tests", () => {
         if (result.length > 0) {
           const firstAttachment = result[0];
           expect(firstAttachment).toHaveProperty("id");
-          expect(firstAttachment).toHaveProperty("asset");
-          expect(firstAttachment.asset).toBe(assetId);
+          expect(firstAttachment).toHaveProperty("inventory");
+          expect(firstAttachment.inventory).toBe(assetId);
         }
       }
     });
@@ -119,7 +121,7 @@ describe("Assets Integration Tests", () => {
       if (assets.length > 0) {
         const assetId = assets[0].id;
         const attachments = await client.listAssetAttachments({
-          asset: assetId,
+          inventory: assetId,
         });
 
         if (attachments.length > 0) {
@@ -127,11 +129,11 @@ describe("Assets Integration Tests", () => {
           const result = await client.getAssetAttachmentDetails(attachmentId);
 
           expect(result).toHaveProperty("id", attachmentId);
-          expect(result).toHaveProperty("asset", assetId);
+          expect(result).toHaveProperty("inventory", assetId);
 
           console.log("Asset attachment details fetched successfully:", {
             id: result.id,
-            assetId: result.asset,
+            assetId: result.inventory,
           });
         }
       }
@@ -202,6 +204,8 @@ describe("Assets Integration Tests", () => {
       
       // Update attachment
       const updated = await client.updateAssetAttachment(created.id, {
+        inventory: asset.id,
+        name: "updated-attachment.pdf",
         file: "dXBkYXRlZCBhc3NldCBmaWxlIGNvbnRlbnQ=", // base64 encoded "updated asset file content"
       });
       
@@ -209,6 +213,7 @@ describe("Assets Integration Tests", () => {
       
       // Partial update attachment
       const partiallyUpdated = await client.partiallyUpdateAssetAttachment(created.id, {
+        name: "partially-updated-attachment.pdf",
         file: "cGFydGlhbGx5IHVwZGF0ZWQgYXNzZXQgZmlsZQ==", // base64 encoded "partially updated asset file"
       });
       
@@ -243,7 +248,7 @@ describe("Assets Integration Tests", () => {
 
       // This endpoint returns empty array for invalid asset ID
       const attachments = await client.listAssetAttachments({
-        asset: invalidId,
+        inventory: invalidId,
       });
       expect(attachments).toEqual([]);
 
