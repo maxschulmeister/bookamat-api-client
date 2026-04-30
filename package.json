@@ -1,6 +1,6 @@
 {
   "name": "bookamat-api-client",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "A comprehensive TypeScript client for the Bookamat API, providing type-safe access to all Bookamat accounting features",
   "keywords": [
     "bookamat",
