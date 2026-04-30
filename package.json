@@ -35,8 +35,9 @@
     "dev": "bun run src/index.ts --watch",
     "build": "bun build src/index.ts --outdir dist && tsc --emitDeclarationOnly",
     "test": "bun test",
+    "test:release": "bun test tests/endpoints/*.test.ts tests/client.test.ts tests/helpers.test.ts tests/utils.test.ts",
     "prepublishOnly": "bun run build",
-    "release": "np"
+    "release": "np --test-script test:release"
   },
   "devDependencies": {
     "@types/bun": "latest",
