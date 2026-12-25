@@ -1,0 +1,1358 @@
+{
+ "bank_accounts": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 1254,
+     "name": "Bankkonto",
+     "position": 0,
+     "flag_balance": true,
+     "opening_balance": "-999.99",
+     "counter_booked_bookings": 20,
+     "counter_open_bookings": 5,
+     "counter_deleted_bookings": 5,
+     "counter_bookingtemplates": 10
+    },
+    {
+     "id": 1255,
+     "name": "Kreditkarte",
+     "position": 1,
+     "flag_balance": false,
+     "opening_balance": "0.00",
+     "counter_booked_bookings": 30,
+     "counter_open_bookings": 0,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 5
+    }
+   ]
+  },
+  {
+   "name": "Bar/Kassa"
+  },
+  {
+   "id": 1256,
+   "name": "Bar/Kassa",
+   "position": 2,
+   "flag_balance": false,
+   "opening_balance": "0.00",
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0
+  },
+  {
+   "flag_balance": true,
+   "opening_balance": "100.00"
+  },
+  {
+   "name": "Kreditkarte",
+   "position": 1,
+   "flag_balance": true,
+   "opening_balance": "100.00"
+  },
+  {
+   "id": 1255,
+   "name": "Kreditkarte",
+   "position": 1,
+   "flag_balance": true,
+   "opening_balance": "100.00",
+   "counter_booked_bookings": 30,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 5
+  }
+ ],
+ "cost_accounts": [
+  {
+   "count": 34,
+   "next": ".../api/v1/at/2026/preferences/costaccounts/?page=2",
+   "previous": null,
+   "results": [
+    {
+     "id": 2361,
+     "costaccount": 120,
+     "name": "Einnahmen",
+     "section": "Betriebseinnahmen",
+     "group": "1",
+     "inventory": false,
+     "index_incometax": [
+      "9040"
+     ],
+     "deductibility_tax_percent": "100.00",
+     "deductibility_amount_percent": "100.00",
+     "description": "Alle Einnahmen im Inland ...",
+     "active": true,
+     "purchasetaxaccounts": [
+      {
+       "id": 3475,
+       "name": "Umsatzsteuer Inland"
+      },
+      {
+       "id": 3476,
+       "name": "Umsatzsteuerfrei Inland (ohne Vorsteuerabzug)"
+      }
+     ],
+     "counter_booked_bookings": 10,
+     "counter_open_bookings": 0,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0
+    },
+    {
+     "id": 2362,
+     "costaccount": 121,
+     "name": "Betriebliche Versicherungen",
+     "section": "Versicherungen und Beiträge",
+     "group": "2",
+     "inventory": false,
+     "index_incometax": [
+      "9230"
+     ],
+     "deductibility_tax_percent": null,
+     "deductibility_amount_percent": null,
+     "description": "Hier werden Aufwendungen für Güter- und Personen ...",
+     "active": true,
+     "purchasetaxaccounts": [
+      {
+       "id": 3477,
+       "name": "Keine Vorsteuer"
+      }
+     ],
+     "counter_booked_bookings": 2,
+     "counter_open_bookings": 0,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0
+    }
+   ]
+  },
+  {
+   "costaccount": 122
+  },
+  {
+   "id": 2363,
+   "costaccount": 122,
+   "name": "Sonstige Einnahmen",
+   "section": "Betriebseinnahmen",
+   "group": "1",
+   "inventory": false,
+   "index_incometax": [
+    "9090"
+   ],
+   "deductibility_tax_percent": "100.00",
+   "deductibility_amount_percent": "100.00",
+   "description": "Sonstige Einnahmen, die nicht anderweitig zuordenbar sind ...",
+   "active": true,
+   "purchasetaxaccounts": [
+    {
+     "id": 3477,
+     "name": "Keine Vorsteuer"
+    }
+   ],
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0
+  }
+ ],
+ "purchasetax_accounts": [
+  {
+   "count": 14,
+   "next": ".../api/v1/at/2026/preferences/purchasetaxaccounts/?page=2",
+   "previous": null,
+   "results": [
+    {
+     "id": 3475,
+     "purchasetaxaccount": 210,
+     "name": "Umsatzsteuer Inland",
+     "section": "Inland",
+     "group": "1",
+     "reverse_charge": false,
+     "ic_report": false,
+     "ic_delivery": false,
+     "ic_service": false,
+     "ioss_report": false,
+     "eu_oss_report": false,
+     "tax_values": [
+      "20.00",
+      "10.00",
+      "13.00",
+      "4.90"
+     ],
+     "index_purchasetax": [
+      "000",
+      "022",
+      "124",
+      "029",
+      "006"
+     ],
+     "description": "Dieses Umsatzsteuerkonto verwendest du für Einnahmen ...",
+     "active": true,
+     "counter_booked_bookings": 10,
+     "counter_open_bookings": 2,
+     "counter_deleted_bookings": 3,
+     "counter_bookingtemplates": 0
+    },
+    {
+     "id": 3476,
+     "purchasetaxaccount": 211,
+     "name": "Vorsteuer Inland",
+     "section": "Inland",
+     "group": "2",
+     "reverse_charge": false,
+     "ic_report": false,
+     "ic_delivery": false,
+     "ic_service": false,
+     "ioss_report": false,
+     "eu_oss_report": false,
+     "tax_values": [
+      "20.00",
+      "10.00",
+      "13.00",
+      "4.90"
+     ],
+     "index_purchasetax": [
+      "060"
+     ],
+     "description": "Dieses Umsatzsteuerkonto verwendest du für Ausgaben ...",
+     "active": true,
+     "counter_booked_bookings": 16,
+     "counter_open_bookings": 15,
+     "counter_deleted_bookings": 2,
+     "counter_bookingtemplates": 12
+    }
+   ]
+  },
+  {
+   "purchasetaxaccount": 212
+  },
+  {
+   "id": 3477,
+   "purchasetaxaccount": 212,
+   "name": "IG Erwerb von Leistungen",
+   "section": "Innergemeinschaftliche Geschäfte",
+   "group": "2",
+   "reverse_charge": true,
+   "ic_report": false,
+   "ic_delivery": false,
+   "ic_service": true,
+   "ioss_report": false,
+   "eu_oss_report": false,
+   "tax_values": [
+    "20.00",
+    "10.00"
+   ],
+   "index_purchasetax": [
+    "057",
+    "066"
+   ],
+   "description": "Dieses Umsatzsteuerkonto verwendest du für ...",
+   "active": true,
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0
+  }
+ ],
+ "cost_centres": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 4512,
+     "name": "Architekturbüro Holzbau",
+     "position": 0,
+     "counter_booked_bookings": 2,
+     "counter_open_bookings": 0,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0,
+     "counter_inventories": 0
+    },
+    {
+     "id": 4513,
+     "name": "Solaris Datentechnik",
+     "position": 1,
+     "counter_booked_bookings": 1,
+     "counter_open_bookings": 1,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0,
+     "counter_inventories": 0
+    }
+   ]
+  },
+  {
+   "name": "Filmfonds Schweiz"
+  },
+  {
+   "id": 4514,
+   "name": "Filmfonds Schweiz",
+   "position": 2,
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0,
+   "counter_inventories": 0
+  },
+  {
+   "position": -1
+  },
+  {
+   "name": "Solaris Datentechnik",
+   "position": -1
+  },
+  {
+   "id": 4513,
+   "name": "Solaris Datentechnik",
+   "position": 2,
+   "counter_booked_bookings": 1,
+   "counter_open_bookings": 1,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0,
+   "counter_inventories": 0
+  }
+ ],
+ "foreign_business_bases": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 9801,
+     "vatin": "DE123456788",
+     "position": 0,
+     "counter_booked_bookings": 2,
+     "counter_open_bookings": 0,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0
+    },
+    {
+     "id": 9802,
+     "vatin": "DE234567899",
+     "position": 1,
+     "counter_booked_bookings": 1,
+     "counter_open_bookings": 1,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0
+    }
+   ]
+  },
+  {
+   "vatin": "DE345678911"
+  },
+  {
+   "id": 9803,
+   "vatin": "DE345678911",
+   "position": 2,
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0
+  },
+  {
+   "position": -1
+  },
+  {
+   "vatin": "DE456789022",
+   "position": -1
+  },
+  {
+   "id": 9803,
+   "vatin": "DE456789022",
+   "position": 2,
+   "counter_booked_bookings": 1,
+   "counter_open_bookings": 1,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0
+  }
+ ],
+ "tags": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 5684,
+     "name": "Dienstreise",
+     "counter_booked_bookings": 17,
+     "counter_open_bookings": 0,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0,
+     "counter_inventories": 0
+    },
+    {
+     "id": 5685,
+     "name": "Rechnung fehlt",
+     "counter_booked_bookings": 9,
+     "counter_open_bookings": 1,
+     "counter_deleted_bookings": 0,
+     "counter_bookingtemplates": 0,
+     "counter_inventories": 0
+    }
+   ]
+  },
+  {
+   "name": "Gutschrift"
+  },
+  {
+   "id": 5686,
+   "name": "Gutschrift",
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0,
+   "counter_inventories": 0
+  },
+  {
+   "name": "Storno"
+  },
+  {
+   "id": 5686,
+   "name": "Storno",
+   "counter_booked_bookings": 0,
+   "counter_open_bookings": 0,
+   "counter_deleted_bookings": 0,
+   "counter_bookingtemplates": 0,
+   "counter_inventories": 0
+  }
+ ],
+ "bookings": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 6782,
+     "status": "1",
+     "title": "Büromiete",
+     "document_number": "1-1",
+     "date": "2015-01-01",
+     "date_invoice": null,
+     "date_delivery": null,
+     "date_order": null,
+     "costcentre": {
+      "id": 4523,
+      "name": "Büro"
+     },
+     "amounts": [
+      {
+       "group": "2",
+       "bankaccount": {
+        "id": 1254,
+        "name": "Bankkonto"
+       },
+       "costaccount": {
+        "id": 2369,
+        "name": "Miete und Pacht"
+       },
+       "purchasetaxaccount": {
+        "id": 3476,
+        "name": "Vorsteuer Inland"
+       },
+       "amount": "400.00",
+       "amount_after_tax": "400.00",
+       "tax_percent": "20.00",
+       "tax_value": "80.00",
+       "deductibility_tax_percent": "100.00",
+       "deductibility_tax_value": "80.00",
+       "deductibility_amount_percent": "100.00",
+       "deductibility_amount_value": "400.00",
+       "foreign_business_base": null,
+       "country_dep": "",
+       "country_rec": ""
+      }
+     ],
+     "tags": [],
+     "attachments": [
+      {
+       "id": 8904,
+       "name": "Rechnung.pdf",
+       "size": 10700
+      }
+     ],
+     "vatin": "",
+     "country": "",
+     "description": "",
+     "create_date": "2015-01-01T11:00:00.123456",
+     "update_date": "2015-01-01T11:00:00.123456"
+    },
+    {
+     "id": 6783,
+     "status": "1",
+     "title": "Servermiete",
+     "document_number": "1-2",
+     "date": "2015-01-02",
+     "date_invoice": "2015-01-02",
+     "date_delivery": "2015-01-02",
+     "date_order": null,
+     "costcentre": null,
+     "amounts": [
+      {
+       "group": "2",
+       "bankaccount": {
+        "id": 1255,
+        "name": "Kreditkarte"
+       },
+       "costaccount": {
+        "id": 2369,
+        "name": "Lizenzgebühren"
+       },
+       "purchasetaxaccount": {
+        "id": 3476,
+        "name": "IG Erwerb von Leistungen"
+       },
+       "amount": "400.00",
+       "amount_after_tax": "400.00",
+       "tax_percent": "20.00",
+       "tax_value": "80.00",
+       "deductibility_tax_percent": "100.00",
+       "deductibility_tax_value": "80.00",
+       "deductibility_amount_percent": "100.00",
+       "deductibility_amount_value": "400.00",
+       "foreign_business_base": null,
+       "country_dep": "",
+       "country_rec": ""
+      }
+     ],
+     "tags": [
+      {
+       "id": 9723,
+       "tag": 5680,
+       "name": "Server"
+      }
+     ],
+     "attachments": [],
+     "vatin": "DE123456789",
+     "country": "DE",
+     "description": "",
+     "create_date": "2015-01-02T12:00:00.123456",
+     "update_date": "2015-01-02T12:00:00.123456"
+    }
+   ]
+  },
+  {
+   "title": "Honoratnote 0022015",
+   "date": "2015-01-03",
+   "amounts": [
+    {
+     "bankaccount": 1254,
+     "costaccount": 2361,
+     "purchasetaxaccount": 3475,
+     "amount": "2400.00",
+     "tax_percent": "20.00",
+     "deductibility_tax_percent": "100.00",
+     "deductibility_amount_percent": "100.00",
+     "foreign_business_base": null,
+     "country_dep": "",
+     "country_rec": ""
+    }
+   ]
+  },
+  {
+   "id": 6784,
+   "status": "1",
+   "title": "Honoratnote 0022015",
+   "document_number": "1-3",
+   "date": "2015-01-03",
+   "date_invoice": null,
+   "date_delivery": null,
+   "date_order": null,
+   "costcentre": null,
+   "amounts": [
+    {
+     "group": "1",
+     "bankaccount": {
+      "id": 1254,
+      "name": "Bankkonto"
+     },
+     "costaccount": {
+      "id": 2361,
+      "name": "Einnahmen"
+     },
+     "purchasetaxaccount": {
+      "id": 3475,
+      "name": "Umsatzsteuer Inland"
+     },
+     "amount": "2400.00",
+     "amount_after_tax": "2000.00",
+     "tax_percent": "20.00",
+     "tax_value": "400.00",
+     "deductibility_tax_percent": "100.00",
+     "deductibility_tax_value": "400.00",
+     "deductibility_amount_percent": "100.00",
+     "deductibility_amount_value": "2000.00",
+     "foreign_business_base": null,
+     "country_dep": "",
+     "country_rec": ""
+    }
+   ],
+   "tags": [],
+   "attachments": [],
+   "vatin": "",
+   "country": "",
+   "description": "",
+   "create_date": "2015-01-03T11:00:00.123456",
+   "update_date": "2015-01-03T11:00:00.123456"
+  },
+  {
+   "costcentre": 2,
+   "amounts": [
+    {
+     "bankaccount": 9,
+     "costaccount": 148,
+     "purchasetaxaccount": 20,
+     "amount": "3600.00",
+     "tax_percent": "20.00",
+     "deductibility_tax_percent": "100.00",
+     "deductibility_amount_percent": "100.00",
+     "foreign_business_base": null,
+     "country_dep": "",
+     "country_rec": ""
+    }
+   ]
+  },
+  {
+   "title": "Honoratnote 0022015",
+   "date": "2015-01-03",
+   "costcentre": 2,
+   "amounts": [
+    {
+     "bankaccount": 9,
+     "costaccount": 148,
+     "purchasetaxaccount": 20,
+     "amount": "3600.00",
+     "tax_percent": "20.00",
+     "deductibility_tax_percent": "100.00",
+     "deductibility_amount_percent": "100.00",
+     "foreign_business_base": null,
+     "country_dep": "",
+     "country_rec": ""
+    }
+   ]
+  },
+  {
+   "status": [
+    "Deletion of deleted bookings is prohibited."
+   ]
+  }
+ ],
+ "attachments_bookings": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 8904,
+     "booking": 6782,
+     "name": "rechnung.pdf",
+     "size": 10700
+    },
+    {
+     "id": 8905,
+     "booking": 6784,
+     "name": "beleg.jpg",
+     "size": 60300
+    }
+   ]
+  },
+  {
+   "booking": 6790,
+   "name": "dokument.pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  },
+  {
+   "id": 8906,
+   "booking": 6790,
+   "name": "dokument.pdf",
+   "size": 19800
+  },
+  {
+   "name": "honorarnote.pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  },
+  {
+   "booking": 6790,
+   "name": "honorarnote.pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  },
+  {
+   "id": 8906,
+   "booking": 6790,
+   "name": "honorarnote.pdf",
+   "size": 19800
+  },
+  {
+   "id": 8904,
+   "booking": 6782,
+   "name": "rechnung.pdf",
+   "size": 10700,
+   "mimetype": "application/pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  }
+ ],
+ "tags_bookings": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 9723,
+     "booking": 6783,
+     "tag": 5680,
+     "name": "Server"
+    },
+    {
+     "id": 9724,
+     "booking": 6799,
+     "tag": 5690,
+     "name": "Software"
+    }
+   ]
+  },
+  {
+   "booking": 6800,
+   "tag": 5684
+  },
+  {
+   "id": 9725,
+   "booking": 6800,
+   "tag": 5684,
+   "name": "Dienstreise"
+  },
+  {
+   "tag": 5685
+  },
+  {
+   "id": 9725,
+   "booking": 6800,
+   "tag": 5685,
+   "name": "Rechnung fehlt"
+  }
+ ],
+ "inventories": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 7896,
+     "title": "Laptop",
+     "date_purchase": "2015-01-14",
+     "date_commissioning": "2015-01-15",
+     "date_disposal": null,
+     "amount_after_tax": "3000.00",
+     "deductibility_percent": "100.00",
+     "deductibility_amount": "3000.00",
+     "deductibility_declining_percent": null,
+     "deductibility_switch_year": null,
+     "deductibility_years": 3,
+     "deductibility_type": {
+      "id": 1,
+      "name": "Linear"
+     },
+     "costaccount": {
+      "id": 2388,
+      "name": "Betriebs- und Geschäftsausstattung"
+     },
+     "costcentre": {
+      "id": 4512,
+      "name": "Marketing"
+     },
+     "tags": [
+      {
+       "id": 8915,
+       "tag": 5680,
+       "name": "Hardware"
+      }
+     ],
+     "amounts": [
+      {
+       "year": 2015,
+       "depreciation_percent": "33.33",
+       "depreciation_amount": "1000.00",
+       "cumulated_depreciation": "1000.00",
+       "residual_value": "2000.00"
+      },
+      {
+       "year": 2016,
+       "depreciation_percent": "33.33",
+       "depreciation_amount": "1000.00",
+       "cumulated_depreciation": "2000.00",
+       "residual_value": "1000.00"
+      },
+      {
+       "year": 2017,
+       "depreciation_percent": "33.33",
+       "depreciation_amount": "1000.00",
+       "cumulated_depreciation": "3000.00",
+       "residual_value": "0.00"
+      }
+     ],
+     "attachments": [
+      {
+       "id": 8914,
+       "name": "Rechnung.pdf",
+       "size": 10700
+      }
+     ],
+     "description": "",
+     "seller": "",
+     "create_date": "2015-01-16T17:00:00.123456",
+     "update_date": "2015-01-16T17:00:00"
+    },
+    {
+     "id": 7897,
+     "title": "Monitor",
+     "date_purchase": "2015-05-14",
+     "date_commissioning": "2015-05-15",
+     "date_disposal": null,
+     "amount_after_tax": "400.00",
+     "deductibility_percent": "100.00",
+     "deductibility_amount": "400.00",
+     "deductibility_declining_percent": null,
+     "deductibility_switch_year": null,
+     "deductibility_years": 1,
+     "deductibility_type": {
+      "id": 3,
+      "name": "Sofortabschreibung"
+     },
+     "costaccount": {
+      "id": 2389,
+      "name": "Geringwertige WG (Abschreibung)"
+     },
+     "costcentre": null,
+     "tags": [],
+     "amounts": [
+      {
+       "year": 2015,
+       "depreciation_percent": "100.00",
+       "depreciation_amount": "400.00",
+       "cumulated_depreciation": "400.00",
+       "residual_value": "0.00"
+      }
+     ],
+     "attachments": [],
+     "description": "",
+     "seller": "",
+     "create_date": "2015-05-16T17:00:00",
+     "update_date": "2015-05-16T17:00:00.123456"
+    }
+   ]
+  },
+  {
+   "title": "Drucker",
+   "date_purchase": "2015-11-14",
+   "date_commissioning": "2015-11-15",
+   "amount_after_tax": "200.00",
+   "deductibility_percent": "100.00",
+   "deductibility_years": 1,
+   "deductibility_type": 3,
+   "costaccount": 2389,
+   "costcentre": 4512
+  },
+  {
+   "id": 7898,
+   "title": "Drucker",
+   "date_purchase": "2015-11-14",
+   "date_commissioning": "2015-11-15",
+   "date_disposal": null,
+   "amount_after_tax": "200.00",
+   "deductibility_percent": "100.00",
+   "deductibility_amount": "200.00",
+   "deductibility_declining_percent": null,
+   "deductibility_switch_year": null,
+   "deductibility_years": 1,
+   "deductibility_type": {
+    "id": 3,
+    "name": "Sofortabschreibung"
+   },
+   "costaccount": {
+    "id": 2389,
+    "name": "Geringwertige WG (Abschreibung)"
+   },
+   "costcentre": {
+    "id": 4512,
+    "name": "Marketing"
+   },
+   "tags": [],
+   "description": "",
+   "seller": "",
+   "amounts": [
+    {
+     "year": 2015,
+     "depreciation_percent": "100.00",
+     "depreciation_amount": "200.00",
+     "cumulated_depreciation": "200.00",
+     "residual_value": "0.00"
+    }
+   ],
+   "attachments": [],
+   "create_date": "2015-11-16T17:00:00.123456",
+   "update_date": "2015-11-16T17:00:00.123456"
+  },
+  {
+   "title": "Monitor (Eizo)",
+   "amount_after_tax": "399.90"
+  },
+  {
+   "title": "Monitor",
+   "date_purchase": "2015-01-14",
+   "date_commissioning": "2015-01-15",
+   "amount_after_tax": "399.90",
+   "deductibility_years": 1,
+   "deductibility_type": 3,
+   "costaccount": 2389
+  }
+ ],
+ "attachments_inventories": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 8914,
+     "inventory": 7896,
+     "name": "rechnung.pdf",
+     "size": 10700
+    },
+    {
+     "id": 8915,
+     "inventory": 7898,
+     "name": "beleg.jpg",
+     "size": 60300
+    }
+   ]
+  },
+  {
+   "inventory": 7897,
+   "name": "dokument.pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  },
+  {
+   "id": 8916,
+   "inventory": 7897,
+   "name": "dokument.pdf",
+   "size": 19800
+  },
+  {
+   "name": "honorarnote.pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  },
+  {
+   "inventory": 7897,
+   "name": "honorarnote.pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  },
+  {
+   "id": 8916,
+   "inventory": 7897,
+   "name": "honorarnote.pdf",
+   "size": 19800
+  },
+  {
+   "id": 8914,
+   "inventory": 7896,
+   "name": "rechnung.pdf",
+   "size": 10700,
+   "mimetype": "application/pdf",
+   "file": "Ym9va2FtYXQgdGVzdA== ..."
+  }
+ ],
+ "tags_inventories": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 9723,
+     "inventory": 7896,
+     "tag": 5680,
+     "name": "Hardware"
+    },
+    {
+     "id": 9724,
+     "inventory": 7897,
+     "tag": 5690,
+     "name": "Software"
+    }
+   ]
+  },
+  {
+   "inventory": 7898,
+   "tag": 5684
+  },
+  {
+   "id": 9725,
+   "inventory": 7898,
+   "tag": 5684,
+   "name": "Hardware"
+  },
+  {
+   "tag": 5685
+  },
+  {
+   "inventory": 7898,
+   "tag": 5685
+  },
+  {
+   "id": 9725,
+   "inventory": 7898,
+   "tag": 5685,
+   "name": "Software"
+  }
+ ],
+ "configuration": [
+  {
+   "count": 74,
+   "next": ".../api/v1/at/2026/configuration/costaccounts/?page=2",
+   "previous": null,
+   "results": [
+    {
+     "id": 120,
+     "name": "Einnahmen",
+     "section": "Betriebseinnahmen",
+     "group": "1",
+     "inventory": false,
+     "index_incometax": [
+      "9040"
+     ],
+     "deductibility_tax_percent": "100.00",
+     "deductibility_amount_percent": "100.00",
+     "description": "Alle Einnahmen im Inland ...",
+     "purchasetaxaccounts": [
+      {
+       "id": 211,
+       "name": "Umsatzsteuer Inland"
+      },
+      {
+       "id": 212,
+       "name": "Umsatzsteuerfrei Inland (ohne Vorsteuerabzug)"
+      }
+     ]
+    },
+    {
+     "id": 121,
+     "name": "Betriebliche Versicherungen",
+     "section": "Versicherungen und Beiträge",
+     "group": "2",
+     "inventory": false,
+     "index_incometax": [
+      "9230"
+     ],
+     "deductibility_tax_percent": null,
+     "deductibility_amount_percent": null,
+     "description": "Hier werden Aufwendungen für Güter- und Personen ...",
+     "purchasetaxaccounts": [
+      {
+       "id": 213,
+       "name": "Keine Vorsteuer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "count": 14,
+   "next": ".../api/v1/at/2026/configuration/purchasetaxaccounts/?page=2",
+   "previous": null,
+   "results": [
+    {
+     "id": 211,
+     "name": "Umsatzsteuer Inland",
+     "section": "Inland",
+     "group": "1",
+     "reverse_charge": false,
+     "ic_report": false,
+     "ic_delivery": false,
+     "ic_service": false,
+     "ioss_report": false,
+     "eu_oss_report": false,
+     "tax_values": [
+      "20.00",
+      "10.00",
+      "13.00",
+      "4.90"
+     ],
+     "index_purchasetax": [
+      "000",
+      "022",
+      "124",
+      "029",
+      "006"
+     ],
+     "description": "Dieses Umsatzsteuerkonto verwendest du für Einnahmen ..."
+    },
+    {
+     "id": 212,
+     "name": "Vorsteuer Inland",
+     "section": "Inland",
+     "group": "2",
+     "reverse_charge": false,
+     "ic_report": false,
+     "ic_delivery": false,
+     "ic_service": false,
+     "ioss_report": false,
+     "eu_oss_report": false,
+     "tax_values": [
+      "20.00",
+      "10.00",
+      "13.00",
+      "4.90"
+     ],
+     "index_purchasetax": [
+      "060"
+     ],
+     "description": "Dieses Umsatzsteuerkonto verwendest du für Ausgaben ..."
+    }
+   ]
+  },
+  {
+   "count": 4,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 1,
+     "name": "Linear",
+     "position": 0
+    },
+    {
+     "id": 2,
+     "name": "Degressiv",
+     "position": 1
+    },
+    {
+     "id": 3,
+     "name": "Sofortabschreibung",
+     "position": 2
+    },
+    {
+     "id": 4,
+     "name": "Keine Abnutzung",
+     "position": 3
+    }
+   ]
+  }
+ ],
+ "user": [
+  {
+   "count": 2,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 100,
+     "country": "Österreich",
+     "year": 2015,
+     "url": "/at/2015/"
+    },
+    {
+     "id": 101,
+     "country": "Österreich",
+     "year": 2014,
+     "url": "/at/2014/"
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 100,
+     "group": "1",
+     "purchasetax": true,
+     "purchasetax_range": "1",
+     "accounting_method": "cash",
+     "ic_report_range": "1",
+     "tax_percent": "20.00",
+     "deductibility_tax_percent": "100.00",
+     "deductibility_amount_percent": "100.00"
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "next": null,
+   "previous": null,
+   "results": [
+    {
+     "id": 100,
+     "exemption_9221": "2500.00",
+     "exemption_9227": "0.00",
+     "exemption_9229": "0.00",
+     "exemption_9276": "0.00",
+     "exemption_9277": "0.00",
+     "exemption_9344": "0.00",
+     "exemption_9345": "0.00",
+     "exemption_9259": "0.00"
+    }
+   ]
+  }
+ ],
+ "reports": [
+  {
+   "date_from": "2026-01-01",
+   "date_until": "2026-03-31",
+   "index_000": "0.00",
+   "index_001": "0.00",
+   "index_021": "0.00",
+   "index_income_sum": "0.00",
+   "index_011": "0.00",
+   "index_015": "0.00",
+   "index_017": "0.00",
+   "index_016": "0.00",
+   "index_020": "0.00",
+   "index_022": "0.00",
+   "index_022_tax": "0.00",
+   "index_029": "0.00",
+   "index_029_tax": "0.00",
+   "index_006": "0.00",
+   "index_006_tax": "0.00",
+   "index_124": "0.00",
+   "index_124_tax": "0.00",
+   "index_057_tax": "0.00",
+   "index_048_tax": "0.00",
+   "index_032_tax": "0.00",
+   "index_070": "0.00",
+   "index_072": "0.00",
+   "index_072_tax": "0.00",
+   "index_073": "0.00",
+   "index_073_tax": "0.00",
+   "index_008": "0.00",
+   "index_008_tax": "0.00",
+   "index_125": "0.00",
+   "index_125_tax": "0.00",
+   "index_060_tax": "0.00",
+   "index_061_tax": "0.00",
+   "index_083_tax": "0.00",
+   "index_065_tax": "0.00",
+   "index_066_tax": "0.00",
+   "index_082_tax": "0.00",
+   "index_089_tax": "0.00",
+   "index_067_tax": "0.00",
+   "index_090_tax": "0.00",
+   "index_095_tax": "0.00"
+  },
+  {
+   "date_from": "2026-01-01",
+   "date_until": "2026-12-31",
+   "index_000": "0.00",
+   "index_001": "0.00",
+   "index_021": "0.00",
+   "index_income_sum": "0.00",
+   "index_011": "0.00",
+   "index_015": "0.00",
+   "index_017": "0.00",
+   "index_016": "0.00",
+   "index_020": "0.00",
+   "index_022": "0.00",
+   "index_022_tax": "0.00",
+   "index_029": "0.00",
+   "index_029_tax": "0.00",
+   "index_006": "0.00",
+   "index_006_tax": "0.00",
+   "index_124": "0.00",
+   "index_124_tax": "0.00",
+   "index_057_tax": "0.00",
+   "index_048_tax": "0.00",
+   "index_032_tax": "0.00",
+   "index_070": "0.00",
+   "index_072": "0.00",
+   "index_072_tax": "0.00",
+   "index_073": "0.00",
+   "index_073_tax": "0.00",
+   "index_008": "0.00",
+   "index_008_tax": "0.00",
+   "index_125": "0.00",
+   "index_125_tax": "0.00",
+   "index_060_tax": "0.00",
+   "index_061_tax": "0.00",
+   "index_083_tax": "0.00",
+   "index_065_tax": "0.00",
+   "index_066_tax": "0.00",
+   "index_082_tax": "0.00",
+   "index_089_tax": "0.00",
+   "index_067_tax": "0.00",
+   "index_090_tax": "0.00",
+   "index_095_tax": "0.00",
+   "chambercontribution": true,
+   "chambercontribution_paid": "120.00"
+  },
+  {
+   "date_from": "2026-01-01",
+   "date_until": "2026-03-31",
+   "results": [
+    {
+     "vatin": "DE123456789",
+     "amount": "1235",
+     "service": false,
+     "purchasetax_account": 6453
+    },
+    {
+     "vatin": "DE123456789",
+     "amount": "400",
+     "service": true,
+     "purchasetax_account": 6454
+    }
+   ]
+  },
+  {
+   "costcentre": null,
+   "tag": null,
+   "index_9040": "0.00",
+   "index_9050": "0.00",
+   "index_9060": "0.00",
+   "index_9090": "0.00",
+   "income_sum": "0.00",
+   "index_9100": "0.00",
+   "index_9110": "0.00",
+   "index_9120": "0.00",
+   "index_9130": "0.00",
+   "index_9134": "0.00",
+   "index_9135": "0.00",
+   "index_9150": "0.00",
+   "index_9160": "0.00",
+   "index_9165": "0.00",
+   "index_9170": "0.00",
+   "index_9180": "0.00",
+   "index_9190": "0.00",
+   "index_9200": "0.00",
+   "index_9210": "0.00",
+   "index_9275": "0.00",
+   "index_9215": "0.00",
+   "index_9216": "0.00",
+   "index_9217": "0.00",
+   "index_9220": "0.00",
+   "index_9225": "0.00",
+   "index_9243": "0.00",
+   "index_9244": "0.00",
+   "index_9245": "0.00",
+   "index_9246": "0.00",
+   "index_9230": "0.00",
+   "index_9259": "0.00",
+   "expense_sum": "0.00",
+   "profitloss": "0.00",
+   "index_9221": "0.00",
+   "index_9227": "0.00",
+   "index_9229": "0.00",
+   "index_9276": "0.00",
+   "index_9277": "0.00",
+   "index_9344": "0.00",
+   "index_9345": "0.00",
+   "exemption_sum": "0.00",
+   "total": "0.00"
+  }
+ ]
+}

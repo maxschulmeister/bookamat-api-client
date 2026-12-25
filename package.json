@@ -1,16 +1,18 @@
 {
-  "name": "bookamat-api-client",
-  "version": "0.0.10",
-  "description": "A comprehensive TypeScript client for the Bookamat API, providing type-safe access to all Bookamat accounting features",
+  "name": "bookamat",
+  "version": "0.1.0",
+  "description": "Unofficial TypeScript client, command line and MCP server for Bookamat, the Austrian bookkeeping service",
   "keywords": [
     "bookamat",
-    "api",
-    "client",
-    "typescript",
     "accounting",
     "bookkeeping",
     "austria",
-    "tax"
+    "tax",
+    "cli",
+    "mcp",
+    "api",
+    "client",
+    "typescript"
   ],
   "homepage": "https://github.com/maxschulmeister/bookamat-api-client#readme",
   "bugs": {
@@ -23,7 +25,6 @@
   "license": "MIT",
   "author": "Max Schulmeister <mail@maxschulmeister.com>",
   "main": "dist/index.js",
-  "module": "dist/index.js",
   "type": "module",
   "types": "./dist/index.d.ts",
   "files": [
@@ -32,29 +33,31 @@
     "LICENSE"
   ],
   "scripts": {
-    "dev": "bun run src/index.ts --watch",
-    "build": "bun build src/index.ts --outdir dist && tsc --emitDeclarationOnly",
+    "build": "rm -rf dist && tsc",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test": "bun test",
-    "test:release": "bun test tests/endpoints/*.test.ts tests/client.test.ts tests/helpers.test.ts tests/utils.test.ts",
+    "test:live": "bun test ./tests/live.ts",
     "prepublishOnly": "bun run build",
-    "release": "np --test-script test:release"
+    "release": "np"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@types/bun": "latest",
-    "typescript": "^5.4.0",
-    "np": "^10.2.0"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
+    "@types/node": "^26.6.12",
+    "np": "^10.2.0",
+    "typescript": "^5.4.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
-    "p-limit": "^6.2.0",
-    "zod": "^4.1.13"
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.2.0"
+  },
+  "bin": {
+    "bookamat": "dist/cli.js"
   }
 }
