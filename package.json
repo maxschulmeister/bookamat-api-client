@@ -1,6 +1,6 @@
 {
   "name": "bookamat",
-  "version": "0.1.0",
+  "version": "0.0.10",
   "description": "Unofficial TypeScript client, command line and MCP server for Bookamat, the Austrian bookkeeping service",
   "keywords": [
     "bookamat",
